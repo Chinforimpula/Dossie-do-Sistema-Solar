@@ -70,6 +70,34 @@ const DEMO_PLANETS = {
   },
 };
 
+const SOL_DOSSIER = {
+  id: "sol-dossier",
+  name: "Sol",
+  tagline: "A estrela central do Sistema Solar e fonte primaria de energia da vizinhanca planetaria.",
+  overview:
+    "O Sol e a estrela localizada no centro do Sistema Solar. Sua massa domina gravitacionalmente o sistema e sua radiacao sustenta os ciclos energeticos dos planetas e demais corpos em orbita.",
+  order: 0,
+  badge: "Estrela central",
+  symbol: "S",
+  primaryColor: "#f5b24b",
+  secondaryColor: "#ff7c2d",
+  fixed: true,
+  dossierType: "star",
+  stats: [
+    ["Massa", "1,989 x 10^30 kg"],
+    ["Raio", "696 342 km"],
+    ["Densidade media", "1,409 g/cm^3"],
+    ["Distancia da Terra", "149 600 000 km"],
+  ],
+  facts: [
+    ["Luminosidade", "3,9 x 10^26 watts"],
+    ["Temperatura superficial", "5,5 mil graus Celsius"],
+    ["Temperatura central", "15 milhoes de graus Celsius"],
+    ["Idade", "4,6 bilhoes de anos"],
+    ["Composicao quimica", "91,2% hidrogenio, 8,7% helio, 0,078% oxigenio e 0,043% carbono"],
+  ],
+};
+
 const SAGITTARIUS_A = {
   name: "Sagittarius A*",
   imageUrl: "https://www.chandra.harvard.edu/photo/2013/sgra_gas/sgra_gas_lg.jpg",
@@ -85,11 +113,15 @@ const SAGITTARIUS_A = {
 };
 
 const SAGITTARIUS_TRIGGER = {
-  buttonImageUrl: new URL("./assets/midia/sigma ult.jpg", import.meta.url).href,
+  buttonImageUrl: new URL("./assets/midia/blackhole.png", import.meta.url).href,
   audioUrl: new URL(
     "./assets/midia/O UNIVERSO CANTA PRA MIM - samuel wendel (youtube).mp3",
     import.meta.url
   ).href,
+};
+
+const SOL_TRIGGER = {
+  buttonImageUrl: new URL("./assets/midia/solar.png", import.meta.url).href,
 };
 
 const SAGITTARIUS_MEDIA_CANDIDATES = [
@@ -98,15 +130,24 @@ const SAGITTARIUS_MEDIA_CANDIDATES = [
 ];
 
 const LOCAL_PLANET_MEDIA = {
-  mercurio: new URL("./assets/midia/mercurio.png", import.meta.url).href,
-  venus: new URL("./assets/midia/venus.png", import.meta.url).href,
-  terra: new URL("./assets/midia/terra.png", import.meta.url).href,
-  marte: new URL("./assets/midia/marte.png", import.meta.url).href,
-  jupiter: new URL("./assets/midia/jupiter.png", import.meta.url).href,
-  saturno: new URL("./assets/midia/saturno.png", import.meta.url).href,
-  urano: new URL("./assets/midia/urano.png", import.meta.url).href,
-  netuno: new URL("./assets/midia/netuno.png", import.meta.url).href,
+  mercurio: new URL("./assets/midia/gifmercurio.gif", import.meta.url).href,
+  mercury: new URL("./assets/midia/gifmercurio.gif", import.meta.url).href,
+  venus: new URL("./assets/midia/gifvenus.gif", import.meta.url).href,
+  terra: new URL("./assets/midia/terragif.gif", import.meta.url).href,
+  earth: new URL("./assets/midia/terragif.gif", import.meta.url).href,
+  marte: new URL("./assets/midia/gifmarte.gif", import.meta.url).href,
+  mars: new URL("./assets/midia/gifmarte.gif", import.meta.url).href,
+  jupiter: new URL("./assets/midia/gifjupiter.gif", import.meta.url).href,
+  saturno: new URL("./assets/midia/gifsaturno.gif", import.meta.url).href,
+  saturn: new URL("./assets/midia/gifsaturno.gif", import.meta.url).href,
+  urano: new URL("./assets/midia/gifurano.gif", import.meta.url).href,
+  uranus: new URL("./assets/midia/gifurano.gif", import.meta.url).href,
+  netuno: new URL("./assets/midia/gifnetuno.gif", import.meta.url).href,
+  neptune: new URL("./assets/midia/gifnetuno.gif", import.meta.url).href,
   plutao: new URL("./assets/midia/plutao.png", import.meta.url).href,
+  pluto: new URL("./assets/midia/plutao.png", import.meta.url).href,
+  sol: new URL("./assets/midia/sol.png", import.meta.url).href,
+  sun: new URL("./assets/midia/sol.png", import.meta.url).href,
 };
 
 const PLANET_VISUALS = {
@@ -266,6 +307,7 @@ const refs = {
   planetSymbol: document.getElementById("planetSymbol"),
   planetOverview: document.getElementById("planetOverview"),
   favoriteButton: document.getElementById("favoriteButton"),
+  sunButton: document.getElementById("sunButton"),
   signalButton: document.getElementById("signalButton"),
   detailPanel: document.querySelector(".detail-panel"),
   detailKicker: document.getElementById("detailKicker"),
@@ -438,17 +480,34 @@ function getDiscoveryIds() {
 }
 
 function getSelectedPlanet() {
-  return state.planets.find((planet) => planet.id === state.selectedPlanetId) ?? state.planets[0] ?? null;
+  const dossiers = getAllDossiers();
+  return dossiers.find((planet) => planet.id === state.selectedPlanetId) ?? dossiers[0] ?? null;
+}
+
+function getAllDossiers() {
+  const planetsWithoutSunDuplicate = state.planets.filter((planet) => slugifyPlanetName(planet.name) !== "sol");
+  return sortPlanets([SOL_DOSSIER, ...planetsWithoutSunDuplicate]);
+}
+
+function getRailDossiers() {
+  return getAllDossiers().filter((planet) => !planet.fixed);
 }
 
 function getFilteredPlanets() {
   const query = state.planetFilter.trim().toLowerCase();
-  if (!query) return state.planets;
+  const dossiers = getRailDossiers();
+  if (!query) return dossiers;
 
-  return state.planets.filter((planet) => {
-    const haystack = `${planet.name || ""} ${planet.tagline || ""} ${planet.atmosphere || ""}`.toLowerCase();
+  return dossiers.filter((planet) => {
+    const haystack = `${planet.name || ""} ${planet.tagline || ""} ${planet.atmosphere || ""} ${planet.overview || ""}`.toLowerCase();
     return haystack.includes(query);
   });
+}
+
+function getDossierBadge(planet) {
+  if (!planet) return "Sem dados";
+  if (planet.badge) return planet.badge;
+  return `${planet.order}ª orbita`;
 }
 
 function isAdmin() {
@@ -502,12 +561,12 @@ function renderSummary() {
     },
     {
       label: "Planetas",
-      value: formatNumber(state.planets.length),
-      caption: "Itens em /planets",
+      value: formatNumber(getAllDossiers().length),
+      caption: "Itens disponiveis no dossie",
     },
     {
-      label: "Orbita selecionada",
-      value: selected ? `${selected.order}ª` : "--",
+      label: "Selecao atual",
+      value: selected ? getDossierBadge(selected) : "--",
       caption: selected ? selected.name : "sem selecao",
     },
     {
@@ -553,7 +612,7 @@ function renderFavoritesList() {
   }
 
   const favorites = getFavoriteIds()
-    .map((planetId) => state.planets.find((planet) => planet.id === planetId))
+    .map((planetId) => getAllDossiers().find((planet) => planet.id === planetId))
     .filter(Boolean);
 
   if (!favorites.length) {
@@ -581,6 +640,11 @@ function renderPlanetDetail() {
   }
 
   const planet = getSelectedPlanet();
+
+  if (planet?.dossierType === "star") {
+    renderSunDetail(planet);
+    return;
+  }
 
   if (!planet) {
     refs.heroKicker.textContent = "Planeta selecionado";
@@ -729,13 +793,54 @@ function renderSagittariusDetail() {
     .join("");
 }
 
+function renderSunDetail(planet) {
+  const visual = getPlanetVisual(planet);
+
+  refs.heroKicker.textContent = "Estrela selecionada";
+  refs.detailKicker.textContent = "Ficha tecnica";
+  refs.detailTitle.textContent = "Dados do Sol";
+  refs.planetName.textContent = planet.name;
+  refs.planetTagline.textContent = planet.tagline;
+  refs.planetOrbitBadge.textContent = getDossierBadge(planet);
+  refs.planetOverview.textContent = planet.overview;
+  refs.planetSymbol.textContent = planet.symbol || "S";
+  refs.heroStage.classList.remove("is-anomaly");
+  refs.heroStage.classList.remove("is-anomaly-media");
+  refs.detailPanel.classList.remove("is-anomaly");
+  refs.anomalyBackdrop.classList.add("hidden");
+  refs.heroAccretionRing.classList.add("hidden");
+  refs.heroAccretionRingOuter.classList.add("hidden");
+  refs.planetCore.classList.remove("is-anomaly");
+  refs.planetCore.classList.remove("hidden");
+  refs.planetCore.style.setProperty("--planet-primary", visual.primaryColor);
+  refs.planetCore.style.setProperty("--planet-secondary", visual.secondaryColor);
+  applyPlanetImage(planet);
+
+  refs.statsGrid.innerHTML = planet.stats
+    .map(
+      ([label, value]) => `
+        <article class="stat-card">
+          <small>${escapeHtml(label)}</small>
+          <strong>${escapeHtml(value)}</strong>
+        </article>
+      `
+    )
+    .join("");
+
+  refs.factsList.innerHTML = planet.facts
+    .map(
+      ([label, value]) => `
+        <article class="fact-card">
+          <small>${escapeHtml(label)}</small>
+          <strong>${escapeHtml(value)}</strong>
+        </article>
+      `
+    )
+    .join("");
+}
+
 function renderPlanetRail() {
   const visiblePlanets = getFilteredPlanets();
-
-  if (!state.planets.length) {
-    refs.planetRail.innerHTML = '<p class="form-caption">Nenhum planeta cadastrado ainda.</p>';
-    return;
-  }
 
   if (!visiblePlanets.length) {
     refs.planetRail.innerHTML =
@@ -759,7 +864,7 @@ function renderPlanetRail() {
           <div class="planet-dot"></div>
           <h3>${escapeHtml(planet.name)}</h3>
           <p>${escapeHtml(planet.tagline)}</p>
-          <small>${escapeHtml(`${planet.order}ª orbita`)}</small>
+          <small>${escapeHtml(getDossierBadge(planet))}</small>
         </button>
       `;
       }
@@ -770,7 +875,8 @@ function renderPlanetRail() {
     button.addEventListener("click", () => {
       state.selectedPlanetId = button.dataset.planetId;
       renderAll();
-      if (isAdmin()) fillPlanetForm(getSelectedPlanet());
+      const selected = getSelectedPlanet();
+      if (isAdmin()) fillPlanetForm(selected?.fixed ? null : selected);
     });
   });
 }
@@ -813,7 +919,14 @@ function fillPlanetForm(planet = undefined) {
   }
 
   const item = planet ?? getSelectedPlanet();
-  if (!item) return;
+  if (!item || item.fixed) {
+    refs.planetForm.reset();
+    refs.planetId.value = "";
+    refs.deletePlanetButton.classList.add("hidden");
+    refs.planetFormPrimaryColor.value = "#d3b577";
+    refs.planetFormSecondaryColor.value = "#6f90d8";
+    return;
+  }
   const visual = getPlanetVisual(item);
 
   refs.planetId.value = item.id;
@@ -844,7 +957,7 @@ function syncPlanetFormColorsFromName() {
 
 function renderFavoriteButton() {
   const planet = getSelectedPlanet();
-  const visible = Boolean(state.user && planet && !state.anomalyVisible);
+  const visible = Boolean(state.user && planet && !state.anomalyVisible && !planet.fixed);
   refs.favoriteButton.classList.toggle("hidden", !visible);
 
   if (!visible) return;
@@ -852,6 +965,16 @@ function renderFavoriteButton() {
   const active = getFavoriteIds().includes(planet.id);
   refs.favoriteButton.classList.toggle("is-active", active);
   refs.favoriteButton.textContent = active ? "Remover dos favoritos" : "Favoritar planeta";
+}
+
+function renderSunButton() {
+  const selected = getSelectedPlanet();
+  const isSunSelected = !state.anomalyVisible && selected?.id === SOL_DOSSIER.id;
+  refs.sunButton.classList.toggle("is-active", isSunSelected);
+  refs.sunButton.setAttribute(
+    "aria-label",
+    isSunSelected ? "Dossie do Sol aberto" : "Abrir dossie do Sol"
+  );
 }
 
 function renderAnomalyPanel() {
@@ -864,7 +987,10 @@ function renderAnomalyPanel() {
 
 function renderAdminPanel() {
   refs.adminPanel.classList.toggle("hidden", !isAdmin());
-  if (isAdmin()) fillPlanetForm(getSelectedPlanet());
+  if (isAdmin()) {
+    const selected = getSelectedPlanet();
+    fillPlanetForm(selected?.fixed ? null : selected);
+  }
 }
 
 function renderAll() {
@@ -874,6 +1000,7 @@ function renderAll() {
   renderPlanetDetail();
   renderPlanetRail();
   renderFavoriteButton();
+  renderSunButton();
   renderFavoritesList();
   renderAnomalyPanel();
   renderAdminPanel();
@@ -882,6 +1009,8 @@ function renderAll() {
 
 function sortPlanets(items) {
   return items.sort((a, b) => {
+    if (a.fixed && !b.fixed) return -1;
+    if (!a.fixed && b.fixed) return 1;
     if ((a.order ?? 0) !== (b.order ?? 0)) return (a.order ?? 0) - (b.order ?? 0);
     return String(a.name || "").localeCompare(String(b.name || ""), "pt-BR");
   });
@@ -1033,6 +1162,13 @@ async function toggleFavoriteSelectedPlanet() {
   }
 }
 
+function openSunDossier() {
+  state.anomalyVisible = false;
+  stopAnomalyAudio();
+  state.selectedPlanetId = SOL_DOSSIER.id;
+  renderAll();
+}
+
 async function toggleAnomalyPanel(forceValue = null) {
   const nextVisible = typeof forceValue === "boolean" ? forceValue : !state.anomalyVisible;
   const opening = nextVisible && !state.anomalyVisible;
@@ -1138,6 +1274,7 @@ function bindEvents() {
   refs.registerForm.addEventListener("submit", handleRegister);
   refs.logoutButton.addEventListener("click", handleLogout);
   refs.favoriteButton.addEventListener("click", toggleFavoriteSelectedPlanet);
+  refs.sunButton.addEventListener("click", openSunDossier);
   refs.signalButton.addEventListener("click", () => toggleAnomalyPanel());
   refs.planetSearch.addEventListener("input", (event) => {
     state.planetFilter = event.target.value || "";
@@ -1197,6 +1334,8 @@ function initDemoMode() {
 
 async function init() {
   bindEvents();
+  const sunTriggerImage = refs.sunButton.querySelector(".signal-button-image");
+  if (sunTriggerImage) sunTriggerImage.src = SOL_TRIGGER.buttonImageUrl;
   const triggerImage = refs.signalButton.querySelector(".signal-button-image");
   if (triggerImage) triggerImage.src = SAGITTARIUS_TRIGGER.buttonImageUrl;
   state.anomalyVisualUrl = (await resolveImageUrl(SAGITTARIUS_MEDIA_CANDIDATES)) || SAGITTARIUS_A.imageUrl;
