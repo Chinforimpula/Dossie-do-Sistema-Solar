@@ -1,0 +1,83 @@
+{
+  "users": {
+    "SEU_UID_ADMIN": {
+      "name": "Admin Solar",
+      "email": "admin@orbita.com",
+      "role": "admin",
+      "createdAt": 1770000000000
+    },
+    "SEU_UID_USER": {
+      "name": "Visitante Orbital",
+      "email": "user@orbita.com",
+      "role": "user",
+      "createdAt": 1770000005000
+    }
+  },
+  "planets": {
+    "mercurio": {
+      "name": "Mercurio",
+      "tagline": "O mensageiro veloz, lapidado por extremos termicos.",
+      "overview": "Mercurio e o planeta mais proximo do Sol e possui uma superficie rochosa, craterada e quase sem atmosfera. Seu dossie destaca a variacao termica extrema e a velocidade de translacao.",
+      "order": 1,
+      "diameterKm": 4879,
+      "distanceFromSunMillionKm": 57.9,
+      "orbitalPeriodDays": 88,
+      "moons": 0,
+      "averageTemperatureC": 167,
+      "atmosphere": "Exosfera tenue",
+      "primaryColor": "#c7b9a1",
+      "secondaryColor": "#6d7185",
+      "symbol": "M",
+      "updatedAt": 1770000010000,
+      "createdAt": 1770000010000,
+      "createdBy": "SEU_UID_ADMIN"
+    },
+    "terra": {
+      "name": "Terra",
+      "tagline": "Mundo oceanico com biosfera ativa.",
+      "overview": "A Terra e o unico planeta conhecido com vida confirmada. O cadastro evidencia oceanos liquidos, atmosfera rica em nitrogenio e oxigenio e a presenca de uma Lua natural.",
+      "order": 3,
+      "diameterKm": 12742,
+      "distanceFromSunMillionKm": 149.6,
+      "orbitalPeriodDays": 365.25,
+      "moons": 1,
+      "averageTemperatureC": 15,
+      "atmosphere": "Nitrogenio e oxigenio",
+      "primaryColor": "#4db6e5",
+      "secondaryColor": "#3cb371",
+      "symbol": "T",
+      "updatedAt": 1770000020000,
+      "createdAt": 1770000020000,
+      "createdBy": "SEU_UID_ADMIN"
+    },
+    "saturno": {
+      "name": "Saturno",
+      "tagline": "Gigante gasoso com aneis de gelo e poeira.",
+      "overview": "Saturno e um dos planetas mais fotogenicos do sistema solar. Neste dossie, os aneis, a atmosfera rica em hidrogenio e helio e o grande numero de luas fazem parte da leitura do usuario.",
+      "order": 6,
+      "diameterKm": 116460,
+      "distanceFromSunMillionKm": 1433.5,
+      "orbitalPeriodDays": 10759,
+      "moons": 146,
+      "averageTemperatureC": -140,
+      "atmosphere": "Hidrogenio e helio",
+      "primaryColor": "#d8b675",
+      "secondaryColor": "#8c6c42",
+      "symbol": "S",
+      "updatedAt": 1770000030000,
+      "createdAt": 1770000030000,
+      "createdBy": "SEU_UID_ADMIN"
+    }
+  },
+  "admin-data": {
+    "activity": {
+      "log-demo-1": {
+        "action": "planet_create",
+        "description": "Saturno cadastrado pelo admin inicial.",
+        "timestamp": 1770000035000,
+        "actorUid": "SEU_UID_ADMIN",
+        "actorEmail": "admin@orbita.com"
+      }
+    }
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dossiê do Sistema Solar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="page-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Firebase Realtime Database + Controle de Acesso</p>
+          <h1>Dossiê do Sistema Solar</h1>
+          <p class="subtitle">
+            Um painel orbital onde administradores cadastram planetas e usuarios
+            autenticados consultam o arquivo completo.
+          </p>
+        </div>
+        <div class="status-chip" id="statusChip">Aguardando configuracao</div>
+      </header>
+
+      <section class="control-grid">
+        <article class="panel auth-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">Autenticacao</p>
+            <h2>Entrar no observatorio</h2>
+          </div>
+
+          <div class="notice" id="setupNotice"></div>
+
+          <div id="authForms">
+            <form class="stack" id="loginForm">
+              <label>
+                <span>E-mail</span>
+                <input type="email" id="loginEmail" placeholder="admin@orbita.com" required />
+              </label>
+              <label>
+                <span>Senha</span>
+                <input type="password" id="loginPassword" placeholder="••••••••" required />
+              </label>
+              <button type="submit" class="button-primary">Entrar</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <form class="stack" id="registerForm">
+              <p class="form-caption">
+                O cadastro pela interface cria contas com cargo <strong>user</strong>.
+                A conta <strong>admin</strong> deve ser marcada no Realtime Database.
+              </p>
+              <label>
+                <span>Nome</span>
+                <input type="text" id="registerName" placeholder="Visitante orbital" required />
+              </label>
+              <label>
+                <span>E-mail</span>
+                <input type="email" id="registerEmail" placeholder="user@orbita.com" required />
+              </label>
+              <label>
+                <span>Senha</span>
+                <input type="password" id="registerPassword" minlength="6" placeholder="Minimo 6 caracteres" required />
+              </label>
+              <button type="submit" class="button-secondary">Criar conta user</button>
+            </form>
+          </div>
+
+          <div class="account-card hidden" id="accountPanel">
+            <p class="panel-kicker">Sessao atual</p>
+            <h3 id="accountName">Operador</h3>
+            <p class="account-meta" id="accountEmail">-</p>
+            <div class="role-pill" id="accountRole">cargo</div>
+            <p class="account-hint" id="accountHint"></p>
+            <button type="button" class="button-ghost" id="logoutButton">Sair</button>
+          </div>
+        </article>
+
+        <article class="panel mission-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">Escopo da atividade</p>
+            <h2>Modelagem pronta para entrega</h2>
+          </div>
+
+          <div class="mission-grid">
+            <div>
+              <span class="metric-label">Nos principais</span>
+              <strong>/users, /planets, /admin-data</strong>
+            </div>
+            <div>
+              <span class="metric-label">Leitura</span>
+              <strong>Usuarios autenticados</strong>
+            </div>
+            <div>
+              <span class="metric-label">Escrita</span>
+              <strong>Apenas admin</strong>
+            </div>
+            <div>
+              <span class="metric-label">Auth</span>
+              <strong>Email e senha</strong>
+            </div>
+          </div>
+
+          <p class="mission-copy">
+            A interface abaixo muda conforme o cargo salvo em <code>/users/{uid}/role</code>.
+            Admin pode cadastrar, editar e remover planetas. User apenas consulta.
+          </p>
+        </article>
+      </section>
+
+      <main class="dashboard-grid">
+        <aside class="panel summary-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">Resumo orbital</p>
+            <h2>Painel lateral</h2>
+          </div>
+          <div class="summary-list" id="summaryList"></div>
+          <div class="section-divider"></div>
+          <div class="panel-heading compact">
+            <p class="panel-kicker">Colecao pessoal</p>
+            <h3>Favoritos do usuario</h3>
+          </div>
+          <div class="favorites-list" id="favoritesList"></div>
+        </aside>
+
+        <section class="panel hero-panel">
+          <div class="hero-topline">
+            <div>
+              <p class="panel-kicker" id="heroKicker">Planeta selecionado</p>
+              <h2 id="planetName">Mercurio</h2>
+              <p class="hero-tagline" id="planetTagline">Arquivo aguardando sincronizacao.</p>
+            </div>
+            <div class="hero-actions">
+              <div class="hero-badge" id="planetOrbitBadge">1ª orbita</div>
+              <button type="button" class="button-ghost compact hidden" id="favoriteButton">
+                Favoritar planeta
+              </button>
+              <button type="button" class="signal-button" id="signalButton" aria-label="Abrir dossie secreto do Sagittarius A*">
+                <img
+                  class="signal-button-image"
+                  src="./assets/midia/sigma%20ult.jpg"
+                  alt="Icone secreto do dossie profundo"
+                />
+                <span class="signal-button-copy">
+                  <strong>Dossie secreto</strong>
+                  <small>Ativar sinal Sagittarius A*</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="heroStage">
+            <img class="anomaly-backdrop hidden" id="anomalyBackdrop" alt="" />
+            <div class="orbital-ring orbital-ring-a"></div>
+            <div class="orbital-ring orbital-ring-b"></div>
+            <div class="hero-accretion-ring hidden" id="heroAccretionRing"></div>
+            <div class="hero-accretion-ring outer hidden" id="heroAccretionRingOuter"></div>
+            <div class="planet-core" id="planetCore">
+              <img class="planet-image hidden" id="planetImage" alt="" />
+              <span id="planetSymbol">M</span>
+            </div>
+          </div>
+
+          <div class="hero-description" id="planetOverview">
+            Configure o Firebase para carregar os dossies reais.
+          </div>
+        </section>
+
+        <aside class="panel detail-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker" id="detailKicker">Ficha tecnica</p>
+            <h2 id="detailTitle">Dados do planeta</h2>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="facts-list" id="factsList"></div>
+        </aside>
+      </main>
+
+      <section class="panel admin-panel hidden" id="adminPanel">
+        <div class="panel-heading">
+          <p class="panel-kicker">Controle administrativo</p>
+          <h2>Cadastrar ou editar planeta</h2>
+        </div>
+
+        <form class="admin-form" id="planetForm">
+          <input type="hidden" id="planetId" />
+          <label>
+            <span>Nome</span>
+            <input type="text" id="planetFormName" placeholder="Saturno" required />
+          </label>
+          <label>
+            <span>Tagline</span>
+            <input type="text" id="planetFormTagline" placeholder="Gigante gasoso com aneis marcantes" required />
+          </label>
+          <label class="full">
+            <span>Resumo</span>
+            <textarea id="planetFormOverview" rows="4" placeholder="Descricao principal do dossie..." required></textarea>
+          </label>
+          <label>
+            <span>Ordem orbital</span>
+            <input type="number" id="planetFormOrder" min="1" max="20" placeholder="6" required />
+          </label>
+          <label>
+            <span>Diametro (km)</span>
+            <input type="number" id="planetFormDiameter" min="0" step="1" placeholder="116460" required />
+          </label>
+          <label>
+            <span>Distancia do Sol (milhoes km)</span>
+            <input type="number" id="planetFormDistance" min="0" step="0.1" placeholder="1433.5" required />
+          </label>
+          <label>
+            <span>Periodo orbital (dias)</span>
+            <input type="number" id="planetFormOrbit" min="0" step="0.1" placeholder="10759" required />
+          </label>
+          <label>
+            <span>Luas</span>
+            <input type="number" id="planetFormMoons" min="0" step="1" placeholder="146" required />
+          </label>
+          <label>
+            <span>Temperatura media (°C)</span>
+            <input type="number" id="planetFormTemp" step="0.1" placeholder="-140" required />
+          </label>
+          <label>
+            <span>Atmosfera</span>
+            <input type="text" id="planetFormAtmosphere" placeholder="Hidrogenio e helio" required />
+          </label>
+          <label>
+            <span>Cor principal</span>
+            <input type="color" id="planetFormPrimaryColor" value="#d3b577" />
+          </label>
+          <label>
+            <span>Cor secundaria</span>
+            <input type="color" id="planetFormSecondaryColor" value="#6f90d8" />
+          </label>
+          <label>
+            <span>Simbolo</span>
+            <input type="text" id="planetFormSymbol" maxlength="3" placeholder="S" required />
+          </label>
+
+          <div class="form-actions full">
+            <button type="submit" class="button-primary" id="savePlanetButton">Salvar planeta</button>
+            <button type="button" class="button-secondary" id="resetPlanetButton">Limpar formulario</button>
+            <button type="button" class="button-danger hidden" id="deletePlanetButton">Remover planeta</button>
+          </div>
+        </form>
+
+        <div class="activity-box">
+          <div class="panel-heading compact">
+            <p class="panel-kicker">/admin-data/activity</p>
+            <h3>Ultimas acoes</h3>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <section class="panel rail-panel">
+        <div class="panel-heading compact">
+          <p class="panel-kicker">Arquivo catalogado</p>
+          <h2>Planetas disponiveis</h2>
+        </div>
+        <div class="rail-toolbar">
+          <label class="search-field">
+            <span>Buscar no arquivo</span>
+            <input
+              type="search"
+              id="planetSearch"
+              placeholder="Ex.: marte, gigante gasoso, aneis..."
+            />
+          </label>
+          <small class="search-hint">Agora o user pode montar uma colecao pessoal de favoritos.</small>
+        </div>
+        <div class="planet-rail" id="planetRail"></div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

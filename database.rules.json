@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && ((auth.uid === $uid && !data.exists() && newData.child('role').val() === 'user') || (auth.uid === $uid && data.exists() && newData.child('role').val() === data.child('role').val()) || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 1"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().matches(/.+@.+\\..+/)"
+        },
+        "role": {
+          ".validate": "newData.isString() && (newData.val() === 'admin' || newData.val() === 'user')"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": true
+        }
+      }
+    },
+    "planets": {
+      ".read": "auth != null",
+      "$planetId": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+        ".validate": "newData.hasChildren(['name', 'tagline', 'overview', 'order', 'diameterKm', 'distanceFromSunMillionKm', 'orbitalPeriodDays', 'moons', 'averageTemperatureC', 'atmosphere', 'primaryColor', 'secondaryColor', 'symbol', 'updatedAt', 'createdAt', 'createdBy'])"
+      }
+    },
+    "admin-data": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
+    }
+  }
+}

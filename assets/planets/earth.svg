@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="ocean" cx="34%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b2f4ff"/>
+      <stop offset="45%" stop-color="#3ea7e2"/>
+      <stop offset="100%" stop-color="#133f88"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="234" fill="url(#ocean)"/>
+  <g fill="#4ec170" opacity="0.95">
+    <path d="M138 176c27-40 95-63 126-32 28 29-6 72-34 82-23 8-31 30-66 23-22-5-45-34-26-73z"/>
+    <path d="M292 158c40-4 87 15 96 58 9 40-27 76-58 76-26 0-44 11-67-13-18-18-18-53 5-74 13-12 5-44 24-47z"/>
+    <path d="M214 290c44-23 104-12 130 22 27 35 9 83-28 101-41 19-72 0-96-26-25-28-37-71-6-97z"/>
+    <path d="M116 274c16-10 40-8 56 8 18 18 18 54-8 76-26 22-63 7-72-20-9-28 1-51 24-64z"/>
+  </g>
+  <g fill="#ffffff" opacity="0.15">
+    <ellipse cx="200" cy="124" rx="52" ry="20"/>
+    <ellipse cx="322" cy="112" rx="46" ry="16"/>
+    <ellipse cx="298" cy="330" rx="70" ry="24"/>
+  </g>
+</svg>
