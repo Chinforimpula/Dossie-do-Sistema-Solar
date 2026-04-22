@@ -2,6 +2,15 @@
 
 Aplicacao web desenvolvida para a atividade de Firebase Realtime Database com controle de acesso por perfis de usuario. O sistema utiliza autenticacao por e-mail e senha e separa as permissoes entre os cargos `admin` e `user`.
 
+## Autoria
+
+- Matheus dos Santos
+- Matheus Vasconcelos
+
+## Apresentacao
+
+- Video no YouTube: https://youtu.be/hwXus3jZglI
+
 ## Objetivo
 
 O projeto foi estruturado para demonstrar:
