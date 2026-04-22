@@ -1,4 +1,4 @@
-# Dossie do Sistema Solar
+# Dossiê do Sistema Solar
 
 Aplicacao web desenvolvida para a atividade de Firebase Realtime Database com controle de acesso por perfis de usuario. O sistema utiliza autenticacao por e-mail e senha e separa as permissoes entre os cargos `admin` e `user`.
 
