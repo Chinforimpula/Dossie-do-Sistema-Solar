@@ -759,8 +759,8 @@ function renderSagittariusDetail() {
 
   const stats = [
     ["Tipo", "Buraco negro supermassivo"],
-    ["Distancia", `~${SAGITTARIUS_A.distanceLightYears} anos-luz`],
-    ["Massa", `~${SAGITTARIUS_A.solarMasses} de massas solares`],
+    ["Distancia", `${SAGITTARIUS_A.distanceLightYears} anos-luz`],
+    ["Massa", `${SAGITTARIUS_A.solarMasses} de massas solares`],
     ["Localizacao", SAGITTARIUS_A.location],
   ];
 
