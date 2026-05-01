@@ -9,7 +9,7 @@ Aplicacao web desenvolvida para a atividade de Firebase Realtime Database com co
 
 ## Apresentacao
 
-- Video no YouTube: https://youtu.be/hwXus3jZglI
+- Video no YouTube: https://youtu.be/_1oMJSLjstw
 
 ## Objetivo
 
